@@ -1,0 +1,1 @@
+{ "name": "Passo Monitor", "short_name": "Passo", "start_url": "./", "display": "fullscreen", "background_color": "#313338", "theme_color": "#313338", "lang": "it", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

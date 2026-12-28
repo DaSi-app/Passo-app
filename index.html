@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#313338">
+<title>Passo Monitor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="setup" hidden>
+  <h1>Collega il monitor</h1>
+  <p>Serve una volta sola. Il token resta su questo tablet e viene inviato solo a GitHub.</p>
+  <form id="setup-form">
+    <label for="repo">Repo dei dati</label>
+    <input id="repo" placeholder="utente/passo-dati" autocapitalize="none" autocomplete="off" spellcheck="false" required>
+    <label for="token">Token</label>
+    <input id="token" type="password" autocomplete="off" required>
+    <button id="connect" class="big">Collega</button>
+    <p id="setup-msg" role="status"></p>
+  </form>
+  <details>
+    <summary>Come creo il token?</summary>
+    <ol>
+      <li>Su GitHub, con l'account che possiede il repo, apri <b>Settings → Developer settings → Fine-grained tokens → Generate new token</b>.</li>
+      <li>In <b>Repository access</b> scegli <b>Only select repositories</b> e seleziona solo <b>passo-dati</b>.</li>
+      <li>In <b>Permissions → Repository</b> imposta <b>Contents: Read and write</b> e nient'altro.</li>
+      <li>Scegli la scadenza, premi <b>Generate</b> e copia il token qui sopra.</li>
+    </ol>
+  </details>
+</main>
+<main id="board" hidden>
+  <header>
+    <div id="clock"></div>
+    <div><div id="date"></div><div id="shift"></div></div>
+    <button id="menu" aria-label="Impostazioni">⋯</button>
+  </header>
+  <div class="cols">
+    <div class="left">
+      <article id="now"></article>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="foot"><span id="count"></span><span id="status" role="status"></span></div>
+    </div>
+    <div id="list"></div>
+  </div>
+  <div id="undo" hidden><span id="undo-text"></span><button id="undo-btn">Annulla</button></div>
+</main>
+<dialog id="settings">
+  <button id="full">Schermo intero</button>
+  <button id="reload">Ricarica</button>
+  <button id="unlink">Scollega e cancella il token</button>
+  <form method="dialog"><button>Chiudi</button></form>
+</dialog>
+</body>
+</html>
