@@ -70,7 +70,11 @@ Serve **Android 10 o successivo**.
 2. Aprilo e, se Android lo chiede, consenti l'installazione da questa origine. L'app non è sul Play Store, quindi può comparire un avviso di Play Protect.
 3. Al primo avvio un breve tour mostra dove sono le cose.
 
-**Aggiornamenti**: l'app controlla al massimo una volta al giorno se c'è una versione nuova e te lo segnala. Download e installazione li avvii tu, e i dati restano.
+**Aggiornamenti**: sono automatici e i dati restano.
+
+- L'app cerca una versione nuova quando la apri, al massimo ogni 3 ore, e la scarica con il Wi-Fi.
+- La installa quando esci dall'app, se non ci sono promemoria nella barra né un timer attivo. Serve **Android 12 o successivo** e il permesso "Consenti da questa origine", da dare una volta sola. Altrimenti premi tu **Installa**. In qualche caso Android può chiedere comunque conferma.
+- Si spengono da **Impostazioni › Aggiornamenti**, dove puoi anche cercare a mano.
 
 ### Permessi
 
