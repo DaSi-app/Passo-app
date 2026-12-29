@@ -20,21 +20,6 @@ a.big:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .num { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: #1e1f22; display: grid; place-items: center; }
 .paste { display: flex; gap: 10px; }
 .paste input { min-width: 0; }
-/* disegni del modulo di GitHub */
-.fig { background: #fff; color: #1f2328; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-size: 1rem; }
-.fig-title { font-weight: 700; margin-bottom: 6px; }
-.fig-row { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border: 2px solid transparent; border-radius: 10px; }
-.fig-row.in { margin-left: 26px; }
-.fig-row.hit { border-color: #c46a10; background: #fff4e6; }
-.fig-row + .fig-row.hit, .fig-row.hit + .fig-row { margin-top: 6px; }
-.radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #818b98; }
-.radio.on { border: 6px solid #0969da; }
-.check-on { font-style: normal; color: #0969da; font-weight: 700; }
-.fig-btn { border: 1px solid #d1d9e0; background: #f6f8fa; border-radius: 6px; padding: 5px 12px; }
-.fig-btn.green { background: #1f883d; border-color: #1f883d; color: #fff; font-weight: 600; }
-.fig-val { margin-left: auto; color: #59636e; }
-.fig-code { font-family: monospace; overflow: hidden; }
-.tag { margin-left: auto; flex: none; width: 26px; height: 26px; border-radius: 50%; background: #c46a10; color: #fff; display: grid; place-items: center; font-size: .9rem; }
 summary { padding: 12px 0; cursor: pointer; }
 li { margin-bottom: 8px; }
 #board { height: 100dvh; display: flex; flex-direction: column; padding: 20px 28px; gap: 18px; }

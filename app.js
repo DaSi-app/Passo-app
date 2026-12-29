@@ -1,5 +1,5 @@
-import { dayView, hhmm, pickNow, setStatus, ymd } from "./logic.js?v=3";
-import { AccessError, ownerOf, Repo } from "./github.js?v=3";
+import { dayView, hhmm, pickNow, setStatus, ymd } from "./logic.js?v=4";
+import { AccessError, ownerOf, Repo } from "./github.js?v=4";
 
 const $ = (id) => document.getElementById(id);
 const POLL = 60_000;

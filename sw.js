@@ -1,7 +1,7 @@
 // Permette alla pagina di riaprirsi anche senza rete. I dati di GitHub non passano mai da questa cache.
 // A ogni pubblicazione: alzare il numero qui e i "?v=" in index.html, app.js e github.js, così pagina, stile e codice restano della stessa versione.
-const CACHE = "passo-monitor-3";
-const FILES = ["./", "index.html", "style.css", "app.js", "logic.js", "github.js", "manifest.webmanifest", "icon.svg", "anteprima.webp"];
+const CACHE = "passo-monitor-4";
+const FILES = ["./", "index.html", "style.css", "app.js", "logic.js", "github.js", "manifest.webmanifest", "icon.svg", "anteprima.webp", "passo2a.webp", "passo2b.webp", "passo2c.webp", "passo3.webp"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))));
