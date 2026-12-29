@@ -70,7 +70,7 @@ Serve **Android 10 o successivo**.
 2. Aprilo e, se Android lo chiede, consenti l'installazione da questa origine. L'app non è sul Play Store, quindi può comparire un avviso di Play Protect.
 3. Al primo avvio un breve tour mostra dove sono le cose.
 
-**Aggiornamenti**: l'app controlla una volta al giorno se c'è una versione nuova e la scarica da qui. L'installazione la confermi sempre tu, e i dati restano.
+**Aggiornamenti**: l'app controlla al massimo una volta al giorno se c'è una versione nuova e te lo segnala. Download e installazione li avvii tu, e i dati restano.
 
 ### Permessi
 
