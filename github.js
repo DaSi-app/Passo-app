@@ -6,6 +6,17 @@ const WANTED = /^(tasks|groups|task_steps|shift_templates|shift_overrides|meta)\
 
 export class AccessError extends Error {}
 
+/** Nome dell'account che ha creato il token. */
+export async function ownerOf(token) {
+  const r = await fetch(`${API}/user`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+    cache: "no-store", redirect: "error", signal: AbortSignal.timeout(20_000),
+  });
+  if (r.status === 401) throw new AccessError("Il token non è valido o è scaduto: ripeti dal passo 1.");
+  if (!r.ok) throw new Error(`GitHub ha risposto ${r.status}`);
+  return (await r.json()).login;
+}
+
 export class Repo {
   constructor(name, token) { this.name = name; this.token = token; this.etag = null; this.files = new Map(); }
 
@@ -25,7 +36,7 @@ export class Repo {
   /** Da fare una volta, quando si collega il monitor. */
   async check() {
     const r = await this.call("GET", "");
-    if (r.status === 404) throw new AccessError("Repo non trovato: controlla il nome e che il token lo comprenda.");
+    if (r.status === 404) throw new AccessError(`Il token non apre ${this.name}. Ripeti dal passo 1 con l'account usato nell'app e, al passo 2, scegli passo-dati.`);
     if (!r.ok) throw new Error(`GitHub ha risposto ${r.status}`);
     const j = await r.json();
     if (!j.private) throw new AccessError("Questo repo è pubblico: rendilo privato prima di collegarlo.");

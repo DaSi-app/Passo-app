@@ -1,5 +1,5 @@
 import { dayView, hhmm, pickNow, setStatus, ymd } from "./logic.js";
-import { AccessError, Repo } from "./github.js";
+import { AccessError, ownerOf, Repo } from "./github.js";
 
 const $ = (id) => document.getElementById(id);
 const POLL = 60_000;
@@ -35,12 +35,14 @@ function start() {
 
 $("setup-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
-  const name = $("repo").value.trim().replace(/^https:\/\/github\.com\//, "").replace(/\/$/, "");
+  let name = $("repo").value.trim().replace(/^https:\/\/github\.com\//, "").replace(/\/$/, "");
   const token = $("token").value.trim();
   const msg = $("setup-msg");
-  if (!/^[\w.-]+\/[\w.-]+$/.test(name)) { msg.textContent = "Scrivi il repo come utente/passo-dati."; return; }
+  if (!token.startsWith("github_pat_")) { msg.textContent = "Questo non sembra il token giusto: inizia con github_pat_. Copialo di nuovo dal passo 3."; return; }
+  if (name && !/^[\w.-]+\/[\w.-]+$/.test(name)) { msg.textContent = "Scrivi il repo come utente/passo-dati."; return; }
   $("connect").disabled = true; msg.textContent = "Controllo…";
   try {
+    if (!name) name = `${await ownerOf(token)}/passo-dati`;
     await new Repo(name, token).check();
     store.set("conf", { repo: name, token });
     $("token").value = ""; msg.textContent = "";
@@ -48,6 +50,11 @@ $("setup-form").addEventListener("submit", async (ev) => {
   } catch (e) {
     msg.textContent = e instanceof AccessError ? e.message : "GitHub non risponde: controlla la rete e riprova.";
   } finally { $("connect").disabled = false; }
+});
+
+$("paste").addEventListener("click", async () => {
+  try { $("token").value = (await navigator.clipboard.readText()).trim(); $("setup-msg").textContent = ""; }
+  catch { $("setup-msg").textContent = "Il browser non lo permette: tieni premuto sul campo e scegli Incolla."; }
 });
 
 $("menu").addEventListener("click", () => $("settings").showModal());
