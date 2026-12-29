@@ -1,4 +1,4 @@
-import { merge, serialize, SCHEMA } from "./logic.js";
+import { merge, serialize, SCHEMA } from "./logic.js?v=3";
 
 const API = "https://api.github.com";
 // l'umore non serve al monitor: non lo scarico nemmeno
